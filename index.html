@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>NEON SNAKE // CYBER ARCADE</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated Background Canvas -->
+  <canvas id="bg-canvas" class="bg-canvas"></canvas>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="game-header">
+      <div class="logo">
+        <span class="glitch-text" data-text="NEON_SNAKE">NEON_SNAKE/</span>
+        <span class="version">v2.0</span>
+        <span class="glitch-text" data-text="NEON_SNAKE">ZAIN HABIB</span>
+        <span class="version">Develpor</span>
+      </div>
+      <div class="header-controls">
+        <button id="btn-audio" class="icon-btn" title="Toggle Audio">
+          <svg id="svg-audio-on" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.063.922-2.063 2.063v4.874c0 1.141.922 2.063 2.063 2.063h1.932l4.5 4.5c.944.945 2.56.276 2.56-1.06V4.06zM18.57 8.43a.75.75 0 00-1.06 1.06 4.25 4.25 0 010 6.02.75.75 0 101.06 1.06 5.75 5.75 0 000-8.14z"/>
+            <path d="M21.4 5.6a.75.75 0 00-1.06 1.06 8.25 8.25 0 010 11.68.75.75 0 101.06 1.06 9.75 9.75 0 000-13.8z"/>
+          </svg>
+          <svg id="svg-audio-off" class="hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.063.922-2.063 2.063v4.874c0 1.141.922 2.063 2.063 2.063h1.932l4.5 4.5c.944.945 2.56.276 2.56-1.06V4.06zM17.78 9.22a.75.75 0 10-1.06 1.06L18.44 12l-1.72 1.72a.75.75 0 001.06 1.06l1.72-1.72 1.72 1.72a.75.75 0 101.06-1.06L20.56 12l1.72-1.72a.75.75 0 00-1.06-1.06l-1.72 1.72-1.72-1.72z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Game Frame -->
+    <main class="game-frame glass">
+      <!-- Screen 1: Start Menu -->
+      <section id="screen-menu" class="screen-content active">
+        <h1 class="game-title">CYBER ARCADE</h1>
+        <p class="tagline">ENTER THE GRID. CONSUME THE DATA. AVOID BREAKS.</p>
+
+        <!-- High Score Ribbon -->
+        <div class="menu-highscore glass-dark">
+          <svg class="trophy-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.166 2.621A1 1 0 016 2h12a1 1 0 01.834.455l3.208 4.812a1 1 0 01.047 1.033l-8.528 13.916a1 1 0 01-1.722 0L3.323 8.3a1 1 0 01.048-1.033l3.208-4.812zM5.394 7.25h13.212l-2-3H7.394l-2 3zm3.766 8.358L12 9.293l2.84 6.315-2.84-1.258-2.84 1.258zm6.544.59l1.834-4.004 2.455 4.004h-4.29zm-7.408 0H4.008l2.454-4.004 1.834 4.004zm-1.63-9.5H17.33l-1-1.5H7.67l-1 1.5z" clip-rule="evenodd" />
+          </svg>
+          <span>SYSTEM RECORD: <strong id="menu-high-score">0000</strong></span>
+        </div>
+
+        <div class="menu-sections">
+          <!-- Game Options -->
+          <div class="menu-options">
+            <!-- Mode Selection -->
+            <div class="form-group">
+              <label>GRID RUN PROTOCOL</label>
+              <div class="radio-toggle-group">
+                <input type="radio" id="mode-classic" name="game-mode" value="classic" checked>
+                <label for="mode-classic">CLASSIC GRID</label>
+
+                <input type="radio" id="mode-obstacles" name="game-mode" value="obstacles">
+                <label for="mode-obstacles">CYBER WALLS</label>
+              </div>
+            </div>
+
+            <!-- Difficulty Selection -->
+            <div class="form-group">
+              <label>CORE CLOCK FREQUENCY</label>
+              <div class="difficulty-selectors">
+                <input type="radio" id="diff-easy" name="difficulty" value="easy">
+                <label for="diff-easy" class="easy">LITE</label>
+
+                <input type="radio" id="diff-medium" name="difficulty" value="medium" checked>
+                <label for="diff-medium" class="medium">STANDARD</label>
+
+                <input type="radio" id="diff-hard" name="difficulty" value="hard">
+                <label for="diff-hard" class="hard">OVERCLOCK</label>
+              </div>
+            </div>
+
+            <!-- Theme Selection -->
+            <div class="form-group">
+              <label>MATRIX SKIN</label>
+              <div class="theme-grid">
+                <button class="theme-btn active" data-theme="cyberpunk" style="--theme-primary: #ff007f; --theme-secondary: #00f0ff;">
+                  <span>CYBER</span>
+                </button>
+                <button class="theme-btn" data-theme="matrix" style="--theme-primary: #39ff14; --theme-secondary: #0d2c04;">
+                  <span>MATRIX</span>
+                </button>
+                <button class="theme-btn" data-theme="retro" style="--theme-primary: #ffb000; --theme-secondary: #331c00;">
+                  <span>AMBER</span>
+                </button>
+                <button class="theme-btn" data-theme="vaporwave" style="--theme-primary: #bd00ff; --theme-secondary: #00e5ff;">
+                  <span>VAPOR</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls panel -->
+          <div class="menu-controls glass-dark">
+            <h3>GRID COMMANDS</h3>
+            <div class="control-list">
+              <div class="control-item">
+                <kbd class="key">W</kbd>
+                <kbd class="key">A</kbd>
+                <kbd class="key">S</kbd>
+                <kbd class="key">D</kbd> / <kbd class="key">▲</kbd><kbd class="key">◀</kbd><kbd class="key">▼</kbd><kbd class="key">▶</kbd>
+                <span>Navigate Grid</span>
+              </div>
+              <div class="control-item">
+                <kbd class="key">SPACE</kbd>
+                <span>Pause Grid System</span>
+              </div>
+              <div class="control-item mobile-only">
+                <span class="touch-desc">Touch D-pad or Swipe Canvas to Steer</span>
+              </div>
+            </div>
+
+            <div class="powerup-legend">
+              <h4>POWER-UP PROTOCOLS</h4>
+              <div class="legend-items">
+                <div class="legend-item"><span class="food-dot food-normal"></span> <span>Data Node (+1)</span></div>
+                <div class="legend-item"><span class="food-dot food-golden"></span> <span>Golden Kernel (+5 & Speed)</span></div>
+                <div class="legend-item"><span class="food-dot food-ghost"></span> <span>Ghost Link (Phasing)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-start" class="btn btn-primary btn-glow">INITIALIZE RUN</button>
+      </section>
+
+      <!-- Screen 2: Game Playing Area -->
+      <section id="screen-game" class="screen-content">
+        <!-- HUD Overlay -->
+        <div class="game-hud">
+          <div class="hud-item score-container">
+            <span class="hud-label">DATA BYTES</span>
+            <span id="hud-score" class="hud-value neon-glow-text">0000</span>
+          </div>
+
+          <div class="hud-item multiplier-container">
+            <span class="hud-label">MULTIPLIER</span>
+            <span id="hud-multiplier" class="hud-value">1.0x</span>
+            <div class="multiplier-bar-container">
+              <div id="multiplier-bar" class="multiplier-bar"></div>
+            </div>
+          </div>
+
+          <div class="hud-item level-container">
+            <span class="hud-label">SECTOR</span>
+            <span id="hud-level" class="hud-value">01</span>
+          </div>
+
+          <div class="hud-item powerup-active-container">
+            <span class="hud-label">LINK STATE</span>
+            <span id="hud-powerup" class="hud-value powerup-inactive">NORMAL</span>
+            <div class="powerup-bar-container">
+              <div id="powerup-bar" class="powerup-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Canvas Container -->
+        <div class="canvas-wrapper">
+          <div id="pause-overlay" class="canvas-overlay hidden">
+            <div class="overlay-content">
+              <h2 class="glitch-text" data-text="SYSTEM_PAUSED">SYSTEM_PAUSED</h2>
+              <p>Press SPACE or TAP to resume link.</p>
+            </div>
+          </div>
+          <canvas id="game-canvas"></canvas>
+        </div>
+
+        <!-- Mobile Controls Interface -->
+        <div class="mobile-controls-layout">
+          <div class="dpad">
+            <button id="btn-up" class="dpad-btn up">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+            </button>
+            <div class="dpad-middle">
+              <button id="btn-left" class="dpad-btn left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button id="btn-pause" class="dpad-btn center-pause">
+                <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+              </button>
+              <button id="btn-right" class="dpad-btn right">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+            <button id="btn-down" class="dpad-btn down">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 3: Game Over Screen -->
+      <section id="screen-gameover" class="screen-content">
+        <h1 class="glitch-text game-over-title" data-text="SYSTEM_OVERFLOW">SYSTEM_OVERFLOW</h1>
+        <p class="gameover-message">SNAKE CORE TERMINATED. CONNECTION SEVERED.</p>
+
+        <div class="gameover-stats glass-dark">
+          <div class="stat-row">
+            <span>BYTES RECORDED:</span>
+            <strong id="final-score" class="neon-glow-text">0000</strong>
+          </div>
+          <div class="stat-row">
+            <span>MAX MULTIPLIER:</span>
+            <strong id="final-multiplier">1.0x</strong>
+          </div>
+          <div class="stat-row">
+            <span>SECTOR DEPTH:</span>
+            <strong id="final-level">01</strong>
+          </div>
+          <div id="new-high-score-banner" class="new-highscore-badge hidden">
+            <span>*** NEW RECORD RECORDED ***</span>
+          </div>
+        </div>
+
+        <div class="gameover-actions">
+          <button id="btn-retry" class="btn btn-primary btn-glow">REBOOT LINK</button>
+          <button id="btn-menu" class="btn btn-secondary">RETURN TO CYBERSPACE</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="game-footer">
+      <p>SECURE LINK // RUNNING ON NODE_0x4F79</p>
+    </footer>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
